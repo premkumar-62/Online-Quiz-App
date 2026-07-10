@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - QuizMaster{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero">
+    <div class="container">
+        <h1>🎓 Welcome to QuizMaster</h1>
+        <p>Role-Based Online Quiz & Student Performance Tracking System</p>
+
+        <!-- USER NOT LOGGED IN -->
+        {% if not user.is_authenticated %}
+            <div class="hero-buttons">
+                <a href="{% url 'accounts:register_student' %}" class="btn btn-primary btn-lg">
+                    Register as Student
+                </a>
+
+                <a href="{% url 'accounts:register_trainer' %}" class="btn btn-outline btn-lg">
+                    Register as Trainer
+                </a>
+
+                <a href="{% url 'accounts:login' %}" class="btn btn-secondary btn-lg">
+                    Login
+                </a>
+            </div>
+
+        <!-- TRAINER -->
+        {% elif user.is_staff %}
+            <div class="hero-buttons">
+                <a href="{% url 'trainer:dashboard' %}" class="btn btn-primary btn-lg">
+                    Trainer Dashboard
+                </a>
+                <a href="{% url 'trainer:create_quiz' %}" class="btn btn-success btn-lg">
+                    Create Quiz
+                </a>
+            </div>
+
+        <!-- STUDENT -->
+        {% else %}
+            <div class="hero-buttons">
+                <a href="{% url 'progress:dashboard' %}" class="btn btn-primary btn-lg">
+                    Student Dashboard
+                </a>
+                <a href="{% url 'quiz:quiz_list' %}" class="btn btn-success btn-lg">
+                    Browse Quizzes
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features-section compact-features">
+    <div class="container">
+
+        <h2 class="section-title">✨ What This Platform Offers</h2>
+
+        <div class="features-grid-compact">
+
+            <div class="feature-card-compact">
+                <div class="feature-icon">👨‍🎓</div>
+                <h3>Student Portal</h3>
+                <p>Attempt quizzes and track performance.</p>
+            </div>
+
+            <div class="feature-card-compact">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Trainer Dashboard</h3>
+                <p>Create quizzes & manage students.</p>
+            </div>
+
+            <div class="feature-card-compact">
+                <div class="feature-icon">⏱️</div>
+                <h3>Timed Quizzes</h3>
+                <p>Auto-submit with question timers.</p>
+            </div>
+
+            <div class="feature-card-compact">
+                <div class="feature-icon">📊</div>
+                <h3>Analytics</h3>
+                <p>Daily & overall performance tracking.</p>
+            </div>
+
+            <div class="feature-card-compact">
+                <div class="feature-icon">🎯</div>
+                <h3>Instant Results</h3>
+                <p>See results immediately.</p>
+            </div>
+
+            <div class="feature-card-compact">
+                <div class="feature-icon">🔒</div>
+                <h3>Access Control</h3>
+                <p>Trainer controls student access.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

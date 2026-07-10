@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}QuizMaster{% endblock %}</title>
+
+    {% load static %}
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body class="dark-body">
+
+<nav class="navbar">
+    <div class="container navbar-content">
+        <a href="{% url 'home' %}" class="navbar-brand">🎓 QuizMaster</a>
+
+        <ul class="navbar-menu">
+            {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                    <li><a href="{% url 'trainer:dashboard' %}">Dashboard</a></li>
+                    <li><a href="{% url 'trainer:create_quiz' %}">Create Quiz</a></li>
+                    <li><a href="{% url 'trainer:manage_students' %}">Students</a></li>
+                {% endif %}
+                <li><a href="{% url 'accounts:profile' %}">Profile</a></li>
+                <li>
+                    <a href="{% url 'accounts:logout' %}" class="btn btn-danger btn-sm">
+                        Logout
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<script src="{% static 'js/quiz.js' %}"></script>
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>
