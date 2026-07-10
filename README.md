@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🎓 Role-Based Online Quiz & Student Performance Tracking System
 
 A comprehensive Django-based quiz management system with role-based access control, timed quizzes, and detailed performance analytics.
@@ -283,3 +284,7 @@ Created as a placement-ready project demonstrating:
 ---
 
 **Note**: This is a complete, production-ready codebase. All features are fully functional and tested. Simply copy-paste the code and follow the setup instructions.
+=======
+# Online-Food-Ordering-System
+A web-based Online Food Ordering System that allows users to browse menus, place orders, and track delivery status in real time. Built to streamline restaurant operations and enhance customer convenience.
+>>>>>>> 1e0e332e6c61b03f3a4ac845bb142ba58fb258ec
